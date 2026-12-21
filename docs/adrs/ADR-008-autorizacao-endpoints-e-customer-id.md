@@ -58,7 +58,7 @@ No código, conforme `docs/drafts/CODE_DRAFT.md`:
 **Negativas**
 - **Permissões amplas no CRUD:** o CRUD fica aberto a qualquer role autenticada "Por enquanto", e o endurecimento ficou para "Mais pra frente", sem fase definida ([09:37] Sofia, ADI-04).
 - **Sem vínculo com o cliente:** o `customer_id` vem da requisição ([09:32] Larissa), e o schema atual não tem vínculo entre `User` e `Customer` (`CODE_DRAFT.md`, Seção 5).
-- **Body ou path em aberto:** a fala diz "no body ou no path" ([09:32] Larissa), sem escolher entre os dois. A escolha fica para o FDD.
+- **Body ou path em aberto:** a fala diz "no body ou no path", e a reunião não escolheu entre body e path ([09:32] Larissa).
 - **Prefixo `/admin` inédito:** a rota de replay usa um prefixo que não existe hoje no projeto, onde todas as rotas ficam sob `/api/v1/<recurso>` em `src/routes/index.ts` (`CODE_DRAFT.md`, Seção 5).
 
 **Trade-off explícito:** a equipe aceita um CRUD aberto a qualquer role autenticada "Por enquanto" ([09:37] Sofia). Em troca, reaproveita os mecanismos atuais de autenticação ([09:32] Larissa e [09:36] Larissa) e só restringe a operação que Sofia considerou sensível ([09:36] Sofia).
