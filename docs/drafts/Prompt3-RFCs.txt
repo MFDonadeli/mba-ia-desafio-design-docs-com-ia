@@ -1,0 +1,48 @@
+Produza o arquivo docs/RFC.md com a proposta técnica da solução, no formato de um documento submetido à equipe para revisão. 
+O RFC opera em nível de arquitetura: apresenta a abordagem escolhida, as alternativas que foram colocadas na mesa e as questões deixadas em aberto. 
+É um documento conciso (2 a 4 páginas).
+
+Fonte de informação do RFC:
+- A proposta se baseia nas decisões fechadas (os DEC do rascunho), em nível de visão geral que estão em docs/drafts/DECISIONS_DRAFT.md
+- As decisões que viraram ADR: o RFC cita em uma ou duas frases e linka o ADR.
+- As que não viraram ADR:
+  - se forem de arquitetura e relevantes para a visão geral, entram com uma frase e a citação [hh:mm] Nome, sem link, porque não há ADR;
+  - se forem detalhe de implementação, não entram no RFC;
+  - se forem de produto (como o prazo do DEC-24), não entram no RFC.
+- Alternativas consideradas: use os Pontos descartados (4) do rascunho e a seção de alternativas dos ADRs; o trade-off é o motivo do descarte registrado.
+- Todas as seções e citações, devem citar a origem no formato [hh:mm] Nome, sem excessão. Não só as decisões que não viraram ADR.
+
+Deve sair no formato markdown, no mínimo:
+
+Metadados (autor, status, data, revisores); use os participantes da reunião como revisores, sem inventar:
+- Autor: Larissa (ficou de abrir o documento de design, [09:50] Larissa, TEC-10)
+- Status: Em revisão
+- Data: não invente; use "reunião técnica (quinta-feira)", como nos ADRs
+Resumo executivo (TL;DR) da proposta
+Contexto e problema
+Proposta técnica (visão geral da solução, sem descer ao detalhe de implementação)
+Alternativas consideradas (pelo menos 2 alternativas reais discutidas e descartadas na reunião, cada uma com o trade-off que levou ao descarte)
+Questões em aberto (pelo menos 2 pontos levantados na reunião e não decididos ou adiados)
+Impacto e riscos. As fontes são:
+- Informações vem do item "3. Restrições" de docs/drafts/DECISIONS_DRAFT.md, consequências negativas dos ADRs e o risco que a IA achou no código (vínculo User↔Customer, no ADR-008).
+- Consequências negativas dos ADRs: a outbox crescendo sem arquivamento, as permissões abertas no CRUD;
+- Adiados (5) e em aberto (6): o que ficou para depois e pode virar problema, como o rate limiting (ABE-01);
+- Código: o vínculo User↔Customer que a IA achou (ADR-008).
+- Impacto: o que a proposta muda no sistema e no time, a partir das consequências dos ADRs.
+- Todos os impactos e riscos, tem que vir referenciado: [hh:mm] Nome
+Decisões relacionadas listas nas ADRs, as ADRs estão na pasta docs/adrs: Traga links relativos, como adrs/ADR-001-...md
+O RFC responde "o que propomos e por quê" não "como construir" em detalhe.
+
+É um documento só, siga o checklist para gerar:
+
+☐ Arquivo existe e está em Markdown
+☐ Contém todas as seções obrigatórias listadas no requisito 2
+☐ Seção "Alternativas consideradas" lista pelo menos 2 alternativas descartadas na reunião, cada uma com o trade-off que motivou o descarte
+☐ Seção "Questões em aberto" lista pelo menos 2 pontos adiados ou não decididos na reunião
+☐ Referencia, com link, pelo menos 2 ADRs do pacote
+
+Para decisões em aberto, use como base os itens 5 e 6 de docs/drafts/DECISIONS_DRAFT.md. Use o DECISIONS_DRAFT.md como ponto de partida, mas a fonte da verdade é a TRANSCRICAO.md. nunca substitua uma fala por cálculo ou interpretação; sem fala, sem afirmação.
+ 
+Escreva em português, com tom de proposta ("propomos"), não de registro ("decidimos").
+Crie só o docs/RFC.md e não altere nenhum outro arquivo.
+No final, mostre o checklist marcado, dizendo onde cada item foi atendido.
