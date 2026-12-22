@@ -1,0 +1,51 @@
+Produza o arquivo docs/TRACKER.md, uma tabela markdown que mapeia cada item registrado nos seus documentos à origem na transcrição ou no código. O tracker funciona como uma referência cruzada: permite que qualquer leitor entenda de onde veio cada decisão, requisito ou restrição, e garante que a documentação está alinhada com o que foi efetivamente discutido e com o que existe no código.
+
+O tracker não é um conceito padrão do mercado nem é um documento abordado diretamente no curso. É uma exigência específica deste desafio que ajuda a manter a integridade da documentação contra alucinações da IA.
+
+Formato obrigatório da tabela:
+
+ID	Documento	Tipo	Conteúdo (resumo)	Fonte	Localização
+ 	 	 	 	 	 
+Onde:
+
+ID: identificador único do item (ex: PRD-FR-01, RFC-ALT-02, FDD-CONTRATO-03, ADR-002)
+Documento: arquivo onde o item aparece (docs/PRD.md, docs/RFC.md, docs/FDD.md, docs/adrs/ADR-002-...md)
+Tipo: Requisito Funcional, Requisito Não Funcional, Decisão, Restrição, Trade-off, Proposta Derivada
+Conteúdo (resumo): descrição de uma linha do item
+Fonte: TRANSCRICAO ou CODIGO
+Localização: 
+    - para TRANSCRICAO, timestamp + nome do falante (ex: [09:17] Diego). 
+    - Para CODIGO, caminho do arquivo (ex: src/modules/orders/order.service.ts).
+    - Cada item na linha da tabela, comporta uma fonte. Se o item tiver várias falas, use a principal. Se tiver fala e código, pode virar duas linhas.
+Cobertura mínima: pelo menos 80% dos itens identificáveis nos seus documentos devem ter linha correspondente no tracker.
+
+O tracker vai verificar os documentos produzidos docs/adrs/*.md, docs/FDD.md, docs/PRD.md e docs/RFC.md.
+
+Use o TRANSCRICAO.md como a fonte da verdade, o que está lá é o que foi dito.
+
+Item identificável = todo item que tem ID próprio nos documentos:
+- PRD: PRD-OBJ, PRD-FR, PRD-NFR, FE, PRD-RISK, PRD-CA
+- RFC: alternativas (A1…) e questões em aberto (Q1…), além de cada decisão linkada na Proposta
+- ADRs: cada ADR (a decisão) e cada alternativa considerada
+- FDD: CT, EXC, PROP, PEND, PREM, DIV, CA, e cada linha da tabela de Integração (§12)
+Use os IDs já existentes, prefixados pelo documento quando precisar (ex.: RFC-ALT-01 para A1). Não invente numeração nova.
+
+Calcule as porcentagens contando de verdade (use um script):
+- Cobertura = itens identificáveis com linha no tracker ÷ total de itens identificáveis.
+- % TRANSCRICAO = linhas com Fonte TRANSCRICAO ÷ total de linhas.
+- Linhas CODIGO = contagem simples.
+Mostre os números absolutos e as porcentagens, e liste os itens identificáveis que ficaram sem linha, com o motivo.
+
+Para cada linha TRANSCRICAO, confira que o timestamp e o nome existem na TRANSCRICAO.md.
+Para cada linha CODIGO, confira que o arquivo existe no repositório.
+Uma linha que não passar na conferência deve ser corrigida ou removida.
+
+Ao final, verifique através desse checklist:
+☐ Arquivo existe e segue o formato de tabela proposto
+☐ Pelo menos 80% dos itens identificáveis dos documentos têm linha correspondente
+☐ Pelo menos 70% das linhas têm Fonte = TRANSCRICAO com timestamp válido no formato [hh:mm] Nome
+☐ Pelo menos 5 linhas têm Fonte = CODIGO com caminho de arquivo real
+
+Escreva em português.
+Crie só o docs/TRACKER.md e não altere nenhum outro arquivo.
+No final, mostre o checklist marcado, dizendo onde cada item foi atendido.
