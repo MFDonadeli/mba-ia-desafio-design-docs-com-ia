@@ -1,0 +1,7 @@
+Faça estas correções pontuais, sem alterar mais nada:
+
+1. docs/RFC.md §6.2 e docs/adrs/ADR-006: as citações [09:50] Marcos e [09:50] Sofia apontam para anotações de saída, não para falas. Reescreva o trecho citando só as falas das decisões, no formato [hh:mm] Nome (por exemplo, [09:51] Larissa e [09:52] Bruno), e diga em texto, sem formato de citação, que Marcos e Sofia já tinham saído da call. No ADR-006, substitua o "[09:52]" sem nome pela fala correta com o falante, conferindo na TRANSCRICAO.md.
+2. docs/FDD.md, CT-01 e CT-03: acrescente a linha de método e rota e os headers (Authorization, Content-Type) antes do corpo JSON do request, no mesmo padrão dos CT-02 e CT-04 a CT-07.
+3. docs/RFC.md §3.2 e as linhas do docs/TRACKER.md que citam src/worker.ts ou src/modules/webhooks: acrescente "(proposto)" junto ao caminho.
+
+Depois, confira de novo só as citações [hh:mm] Nome desses arquivos contra a TRANSCRICAO.md e confirme que todas batem.

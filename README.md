@@ -809,6 +809,7 @@ Antes de escrever qualquer ADR, me traga uma lista (títulos e IDs de origem) do
 13. **Citação sem nome no RFC.** Um risco do RFC citava `[09:50]–[09:52]`, sem o nome do falante, o que quebra o formato `[hh:mm] Nome` exigido pelo tracker. Corrigi para as falas específicas.
 14. **Números do PRD sem invenção.** O PRD exige meta quantitativa e riscos com probabilidade e impacto, mas a reunião só deu o número da latência. O prompt passou a exigir "meta a definir" quando não há número na fala e a declarar que probabilidade e impacto são avaliação do autor.
 15. **Porcentagens do tracker calculadas, não estimadas.** O primeiro prompt do tracker não definia o que era um "item identificável" nem como calcular a cobertura. Defini o denominador pelos IDs já existentes nos documentos e exigi contagem por script, com conferência de cada timestamp na transcrição e de cada caminho no repositório.
+16. **Revisão final**: O prompt de revisão final achou citações de anotações de saída e requests incompletos
 
 Foram **15 iterações principais**.
 

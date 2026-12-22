@@ -106,7 +106,7 @@ Este tracker liga cada item com ID próprio no PRD, no RFC, no FDD e nos ADRs à
 | ADR-001-ALT-3 | `docs/adrs/ADR-001-outbox-no-mysql.md` | Alternativa Descartada | Redis Streams ou similar | TRANSCRICAO | [09:07] Larissa |
 | ADR-001-ALT-4 | `docs/adrs/ADR-001-outbox-no-mysql.md` | Alternativa Descartada | Injetar repository de webhook no OrderService | TRANSCRICAO | [09:41] Diego |
 | ADR-002 | `docs/adrs/ADR-002-worker-processo-separado-polling.md` | Decisão | Worker em processo separado, polling de 2s, um único worker | TRANSCRICAO | [09:10] Larissa |
-| ADR-002 | `docs/adrs/ADR-002-worker-processo-separado-polling.md` | Decisão | Entry-point atual bootstrap() serve de molde para src/worker.ts | CODIGO | `src/server.ts` |
+| ADR-002 | `docs/adrs/ADR-002-worker-processo-separado-polling.md` | Decisão | Entry-point atual bootstrap() serve de molde para src/worker.ts (proposto) | CODIGO | `src/server.ts` |
 | ADR-002-ALT-1 | `docs/adrs/ADR-002-worker-processo-separado-polling.md` | Decisão | Opção escolhida: polling em loop a cada 2s em processo separado | TRANSCRICAO | [09:09] Diego |
 | ADR-002-ALT-2 | `docs/adrs/ADR-002-worker-processo-separado-polling.md` | Alternativa Descartada | Trigger do banco para worker reativo | TRANSCRICAO | [09:09] Bruno |
 | ADR-002-ALT-3 | `docs/adrs/ADR-002-worker-processo-separado-polling.md` | Alternativa Descartada | Worker no mesmo processo da API | TRANSCRICAO | [09:11] Diego |
@@ -268,7 +268,7 @@ Este tracker liga cada item com ID próprio no PRD, no RFC, no FDD e nos ADRs à
 | FDD-INT-logger | `docs/FDD.md` | Integração com Código | Logs da feature e redact de secrets | CODIGO | `src/shared/logger/index.ts` |
 | FDD-INT-database.ts | `docs/FDD.md` | Integração com Código | Worker importa prisma: outra instância por ser outro processo | CODIGO | `src/config/database.ts` |
 | FDD-INT-env.ts | `docs/FDD.md` | Integração com Código | Worker reutiliza env (DATABASE_URL, LOG_LEVEL) | CODIGO | `src/config/env.ts` |
-| FDD-INT-server.ts | `docs/FDD.md` | Integração com Código | Molde de bootstrap e shutdown para src/worker.ts | CODIGO | `src/server.ts` |
+| FDD-INT-server.ts | `docs/FDD.md` | Integração com Código | Molde de bootstrap e shutdown para src/worker.ts (proposto) | CODIGO | `src/server.ts` |
 | FDD-INT-response.ts | `docs/FDD.md` | Integração com Código | Formato de lista { data } derivado de PaginatedResponse | CODIGO | `src/shared/http/response.ts` |
 | FDD-INT-schema.prisma | `docs/FDD.md` | Integração com Código | Novos modelos, enum e back-relation em Customer | CODIGO | `prisma/schema.prisma` |
 | FDD-INT-package.json | `docs/FDD.md` | Integração com Código | Scripts worker e worker:dev, sem dependências novas | CODIGO | `package.json` |

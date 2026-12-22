@@ -558,7 +558,11 @@ Na variante B, o router precisa ser montado em `buildApiRouter` antes de `router
 
 Request (variante A):
 
-```json
+```http
+POST /api/v1/webhooks HTTP/1.1
+Authorization: Bearer <JWT>
+Content-Type: application/json
+
 {
   "customerId": "3f2b8c1e-6d4a-4f7b-9a10-2c5e8d7f1a23",
   "url": "https://integracao.atlas.example/webhooks/pedidos",
@@ -633,11 +637,17 @@ Response 200:
 | Erros | 400 `VALIDATION_ERROR`, 401 `UNAUTHORIZED`, 404 `WEBHOOK_NOT_FOUND` |
 | Efeito | Os eventos já gravados na outbox não mudam. Eles são snapshots ([09:52] Larissa). O efeito de `active: false` sobre eventos pendentes é PEND-08 |
 
-Request e response:
+Request:
 
-```json
+```http
+PATCH /api/v1/webhooks/b1e4c7d2-0a9f-4e6b-8c3d-5f2a1b7e9c40 HTTP/1.1
+Authorization: Bearer <JWT>
+Content-Type: application/json
+
 { "events": ["PAID", "SHIPPED", "DELIVERED", "CANCELLED"] }
 ```
+
+Response 200:
 
 ```json
 {

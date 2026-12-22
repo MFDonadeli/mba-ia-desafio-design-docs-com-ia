@@ -58,7 +58,7 @@ Os três estão em `prisma/schema.prisma`, com campos em camelCase.
 
 **Negativas**
 - **Chamada extra para detalhes:** o cliente que precisar dos items faz outra chamada: "ele bate no GET /orders/:id depois" ([09:43] Diego). Essa rota já existe em `src/modules/orders/order.routes.ts` (`CODE_DRAFT.md`, COD-10).
-- **Decisão parcial:** o snapshot foi decidido depois que Marcos e Sofia saíram da call ([09:50], registro "*Marcos saiu.*" e "*Sofia saiu.*"), só entre Larissa, Diego e Bruno ([09:52]).
+- **Decisão parcial:** o snapshot foi decidido só entre Larissa, Diego e Bruno, quando Marcos e Sofia já tinham saído da call: "Eu prefiro renderizado já, na hora da inserção" ([09:52] Larissa), "Concordo, snapshot na inserção" ([09:52] Diego), "Beleza, snapshot. Decidido" ([09:52] Bruno).
 
 **Trade-off explícito:** a equipe aceita que o cliente faça uma chamada extra para obter detalhes ([09:43] Diego). Em troca, o payload fica enxuto ([09:44] Bruno) e fiel ao momento da mudança ([09:52] Larissa).
 

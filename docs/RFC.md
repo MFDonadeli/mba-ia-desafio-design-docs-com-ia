@@ -81,7 +81,7 @@ Cada parte do fluxo vem de uma fala:
 
 **Contrato do evento.** Propomos um payload JSON enxuto, sem os items do pedido ([09:43] Diego, [09:44] Bruno). O payload é montado como snapshot no momento da gravação na outbox ([09:52] Larissa, [09:52] Bruno). Os headers são `X-Event-Id`, `X-Signature`, `X-Timestamp` e `X-Webhook-Id` ([09:44] Diego, [09:44] Sofia, [09:45] Diego). Eventos acima de 64KB geram erro e não são enviados ([09:24] Larissa). Detalhes no [ADR-006](adrs/ADR-006-contrato-do-evento-payload-e-headers.md).
 
-**Código: reuso dos padrões existentes.** O webhook vira um módulo em `src/modules/webhooks`, igual aos outros domínios ([09:27] Bruno). Ele usa AppError, Pino, o middleware de erro, schemas Zod e códigos de erro com prefixo `WEBHOOK_` ([09:29] Larissa, [09:30] Larissa). Detalhes no [ADR-007](adrs/ADR-007-reuso-dos-padroes-existentes.md).
+**Código: reuso dos padrões existentes.** O webhook vira um módulo em `src/modules/webhooks` (proposto), igual aos outros domínios ([09:27] Bruno). Ele usa AppError, Pino, o middleware de erro, schemas Zod e códigos de erro com prefixo `WEBHOOK_` ([09:29] Larissa, [09:30] Larissa). Detalhes no [ADR-007](adrs/ADR-007-reuso-dos-padroes-existentes.md).
 
 **Acesso: autorização e `customer_id`.** O CRUD de configuração aceita qualquer usuário autenticado ([09:37] Sofia). O replay da DLQ exige a role ADMIN e registra quem o executou ([09:36] Sofia, [09:36] Larissa). O `customer_id` vem da requisição, e não do JWT ([09:32] Larissa). Detalhes no [ADR-008](adrs/ADR-008-autorizacao-endpoints-e-customer-id.md).
 
@@ -152,7 +152,7 @@ Estes pontos foram levantados na reunião e ficaram sem decisão ou para depois 
 | **Um cliente fora do ar pode ficar muito tempo sem eventos.** Diego estimou "quase 15 horas entre primeira falha e última tentativa", e Marcos aceitou: "Acho aceitável". O aviso por email ficou para a próxima fase (Q5) | [09:17] Diego, [09:17] Marcos, [09:37] Larissa; [ADR-003](adrs/ADR-003-retry-backoff-e-dlq.md) |
 | **Eventos duplicados.** "Pode acontecer de o cliente receber o mesmo evento duas vezes. Ele tem que estar preparado" | [09:24] Diego, [09:25] Sofia; [ADR-005](adrs/ADR-005-entrega-at-least-once-com-x-event-id.md) |
 | **Prazo fixo para trocar a secret.** "a antiga fica válida por 24 horas em paralelo [...] Depois disso, a antiga morre". Há precedente: "A gente já teve cliente que vazou secret em log de aplicação dele uma vez" | [09:21] Sofia, [09:22] Diego; [ADR-004](adrs/ADR-004-assinatura-hmac-sha256-secret-por-endpoint.md) |
-| **Decisões tomadas sem parte do grupo.** O snapshot do payload e o uso de UUID na outbox foram decididos depois que Marcos e Sofia saíram da call, só entre Larissa, Diego e Bruno | [09:50] Marcos e [09:50] Sofia saíram da call (registro da transcrição); [09:51] Larissa, [09:52] Diego, [09:52] Bruno; [ADR-006](adrs/ADR-006-contrato-do-evento-payload-e-headers.md) |
+| **Decisões tomadas sem parte do grupo.** O snapshot do payload e o uso de UUID na outbox foram decididos depois que Marcos e Sofia saíram da call, só entre Larissa, Diego e Bruno | Quando estas falas aconteceram, Marcos e Sofia já tinham saído da call. UUID: [09:51] Larissa. Snapshot: [09:52] Larissa, [09:52] Diego, [09:52] Bruno; [ADR-006](adrs/ADR-006-contrato-do-evento-payload-e-headers.md) |
 | **Risco de negócio.** A Atlas "pode migrar pro nosso concorrente" se a entrega atrasar | [09:00] Marcos |
 
 ## 7. Decisões relacionadas
