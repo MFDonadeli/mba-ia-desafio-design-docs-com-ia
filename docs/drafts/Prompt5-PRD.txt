@@ -1,0 +1,50 @@
+O PRD é o documento que liga visão de negócio à execução técnica. Define propósito, valor e métricas. É leve, iterativo e coescrito por PMs e tech leads.
+Como ele é mais alto nível, com RFC, FDD e ADRs em mãos vira praticamente uma consolidação.
+
+Fontes: docs/RFC.md, docs/FDD.md, docs/adrs/ e docs/drafts/DECISIONS_DRAFT.md. A fonte da verdade é a TRANSCRICAO.md.
+Nunca substitua uma fala por cálculo ou interpretação. Sem fala, sem afirmação.
+
+Inclua as decisões e restrições de produto, prazo e negócio do DECISIONS_DRAFT.md (prazo de entrega, risco com clientes, revisão de segurança antes do deploy) nas seções de Dependências e Riscos.
+
+Produza o arquivo docs/PRD.md cobrindo a feature de Sistema de Webhooks de Notificação de Pedidos. O PRD deve seguir o formato apresentado no curso e incluir, no mínimo, as seguintes seções:
+
+Resumo e contexto da feature
+Problema e motivação
+Público-alvo e cenários de uso
+Objetivos e métricas de sucesso
+Escopo (incluso e fora de escopo)
+Requisitos funcionais
+Requisitos não funcionais
+Decisões e trade-offs principais
+Dependências
+Riscos e mitigação
+Critérios de aceitação
+Estratégia de testes e validação
+A seção "Fora de escopo" deve listar explicitamente pelo menos 2 itens descartados ou adiados durante a reunião.
+
+Verifique que cada item descrito é rastreado, deve conter:
+- Referência dentro do TRANSCRICAO.md [hh:mm] Nome de quem falou
+- Código traga caminho do arquivo, nome da classe/função/método, o que faz hoje
+
+Não invente referência que não existe
+
+Metas quantitativas só podem usar números ditos na reunião (ex.: latência abaixo de 10s, [09:02] Marcos). Métricas sem número na reunião entram com "meta a definir".
+Probabilidade e impacto dos riscos não foram discutidos na reunião: atribua os valores e declare explicitamente que são avaliação do autor do documento.
+
+O PRD fala em nível de produto. Para detalhes técnicos, linke o documento certo em vez de repetir:
+- Decisões e trade-offs: um resumo de uma linha por decisão + link para o ADR.
+- Critérios de aceitação: em nível de produto (o que o cliente percebe). Os critérios técnicos ficam no FDD (§15); linke.
+- Estratégia de testes: visão geral + link para o FDD (§14).
+
+Ao final, cheque se o documento gerado passa nesse check-list:
+
+☐ Arquivo existe e está em Markdown
+☐ Contém todas as seções obrigatórias
+☐ Identifica no mínimo 8 requisitos funcionais discutidos na reunião
+☐ Inclui pelo menos 1 objetivo com métrica e meta quantitativa
+☐ Seção "Fora de escopo" lista pelo menos 2 itens explicitamente descartados ou adiados na reunião
+☐ Seção "Riscos" inclui pelo menos 2 riscos com probabilidade, impacto e mitigação
+
+Escreva em português.
+Crie só o docs/PRD.md e não altere nenhum outro arquivo.
+No final, mostre o checklist marcado, dizendo onde cada item foi atendido.

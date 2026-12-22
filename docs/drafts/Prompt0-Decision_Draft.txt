@@ -1,0 +1,40 @@
+Com base no arquivo TRANSCRICAO.md, e somente nele, filtre as informações ditas na reunião nas categorias abaixo:
+
+1. Decisões fechadas
+2. Requisitos funcionais explícitos
+3. Restrições
+4. Pontos descartados
+5. Pontos adiados para fases futuras
+6. Pontos não decididos (questões em aberto)
+7. Detalhes técnicos secundários
+8. Mudanças de posição (algo decidido ou proposto e depois alterado na reunião)
+
+Regras:
+- Cada item deve ser rastreado à transcrição no formato [hh:mm] Nome, onde Nome é quem falou o trecho que sustenta o item.
+- Descartado é diferente de adiado. Descartado = não será feito. Adiado = ficou para depois.
+- Não deduza itens que ninguém falou. Tudo deve ser rastreável a uma fala da reunião. Se não encontrar a fala, não inclua o item.
+- Cada item entra em uma única categoria, a mais forte. Se ele também se encaixar em outra, cite isso na Observação.
+- Mudanças de posição vão na categoria 8, registrando onde surgiu, onde mudou e por quê. O estado final também aparece na categoria correspondente (1, 4 ou 5), com referência ao ID da categoria 8.
+- As questões em aberto o ponto precisa ter sido levantado por alguém na reunião apontando o ponto como pendente ou não resolvido.
+
+Formato: uma tabela por categoria, todas com as mesmas colunas:
+
+ID | Descrição | Evidência | Rastreamento | Nível de segurança | Observação
+
+- ID: prefixo por categoria (DEC-01, RF-01, RES-01, DESC-01, ADI-01, ABE-01, TEC-01, MUD-01)
+- Evidência: trecho curto e literal da fala
+- Rastreamento: [hh:mm] Nome
+- Nível de segurança: Alta (dito literalmente), Média (depende de juntar várias falas) ou Baixa (existe uma fala literal, mas não está claro se aquilo foi decidido ou em qual categoria entra)
+- Observação, conforme a categoria:
+  - Descartados: motivo do descarte
+  - Adiados: para quando e por quê, com rastreamento
+  - Não decididos: o que ficou pendente e quem ficou de resolver, se alguém foi citado
+  - Mudanças de posição: [hh:mm] Nome de onde surgiu → [hh:mm] Nome de onde mudou, e o motivo
+  - Demais categorias: livre, se necessário
+
+Ao final, inclua um resumo com:
+- quantidade de itens por categoria
+- lista dos itens com Nível de segurança Média ou Baixa
+
+Salve o resultado em docs/drafts/DECISIONS_DRAFT.md (pasta de rascunhos).
+Não leia nenhum outro arquivo além de TRANSCRICAO.md. Não crie nem altere nenhum outro arquivo.

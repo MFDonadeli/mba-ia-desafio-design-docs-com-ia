@@ -1,0 +1,59 @@
+O trabalho agora é extrair o padrão de código. Leia o arquivo docs/drafts/DECISIONS_DRAFT.md e extraia todas as menções a código: arquivos, classes, métodos, tabelas, bibliotecas, padrões e endpoints
+
+Separe automaticamente o que já existe (Gancho existente) do que precisa ainda ser criado (itens novos).
+
+Para cada um dos ganchos já criados citados, liste: caminho do arquivo, nome da classe/função/método, o que faz hoje e o ID do item de DECISION_DRAFT.md que o cita.
+
+Para os itens novos também escreva o ID do item de DECISION_DRAFT.md que o cita.
+
+O código fonte está no diretório /src. Esquemas e banco de dados estão no diretório /prisma. Use esse dois caminhos, pode usar também o package.json se houver necessidade.
+
+O caminho deve ser confirmado e não inferido, verifique duas vezes antes de seguir.
+
+Se algo foi mencionado e não foi achado, registre como "não encontrado", nunca invente o caminho.
+
+Escreva toda saída em docs/drafts/CODE_DRAFT.md, usando o formato obrigatório de saída:
+
+**Seção 1: Ganchos existentes** (o que a feature vai tocar ou reutilizar)
+
+| ID | Gancho | Caminho | Símbolo | O que faz hoje | Item(ns) do rascunho |
+|---|---|---|---|---|---|
+| COD-01 | ex.: mudança de status | `src/...` | classe/método | 1 linha | DEC-02, TEC-02 |
+
+O ID com prefixo `COD-` segue a mesma lógica do rascunho de decisões e vai direto para o tracker (Fonte = CODIGO).
+
+**Seção 2: Itens novos** (ainda não existem)
+
+| Item | Item(ns) do rascunho | Confirmado que não existe? | Onde se encaixa pela convenção do projeto |
+|---|---|---|---|
+
+**Seção 3: Módulo de referência (orders)**
+
+Texto curto em tópicos, seguindo o caminho de uma requisição:
+- estrutura de arquivos do módulo;
+- rotas → middlewares (auth, role, validação) → controller → service → repository/Prisma;
+- como uma transação é aberta e usada;
+- **formato de resposta de sucesso e de erro HTTP**, com um exemplo real de cada, tirado do código;
+- uma tabela dos endpoints de orders: método, rota, auth/role, status code de sucesso.
+
+**Seção 4: Transversais**
+
+| Aspecto | Caminho | Como funciona hoje |
+|---|---|---|
+
+Linhas: entry-point, instância do Prisma, logger, config/env, scripts do npm, convenções do schema (tipo de ID, nomes de tabela), estrutura de testes.
+
+**Seção 5: Não encontrados**
+
+| Menção | Item do rascunho | Onde procurou |
+|---|---|---|
+
+**Regras que você deve colocar junto:**
+- caminho só entra se o arquivo foi aberto e o símbolo achado nele, sem número de linha;
+- descreva o que o código faz **hoje**, sem propor como a feature vai usar. Isso é trabalho do FDD;
+- escopo de leitura: `src/`, `prisma/`, `package.json`;
+- saída em `docs/drafts/CODE_DRAFT.md`, nenhum outro arquivo alterado.
+
+Fechamento: contagem de ganchos por seção e a lista dos não encontrados.
+
+O segundo item das regras é o mais importante. Ele mantém o rascunho como "fato do código" e evita que a IA já comece a escrever o FDD aqui.

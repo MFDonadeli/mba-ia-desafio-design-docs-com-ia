@@ -1,0 +1,45 @@
+Dentro das decisões geradas em docs/drafts/DECISIONS_DRAFT.md focando nos itens listados em "1. Decisões fechadas".
+
+Use as demais seções do rascunho como fonte e conferência:
+- Restrições (3) e Requisitos funcionais (2): explicam o Contexto da decisão.
+- Pontos descartados (4) e Mudanças de posição (8): alimentam as Alternativas Consideradas.
+- Pontos adiados (5): entram nas Consequências.
+A Decisão registrada nunca pode adotar algo que foi descartado nem contrariar uma restrição.
+
+Produza entre 5 e 8 ADRs em arquivos separados entro de docs/adrs/, nomeados no formato ADR-NNN-titulo-em-kebab-case.md (exemplo ADR-001-outbox-no-mysql.md).
+Cada ADR deve seguir o formato MADR com no mínimo as seções: Status, Contexto, Decisão, Alterantivas Consideradas (pelo menos 1 alternativa real discutida ou plausível), consequências (positivas e negativas, com trade-off explícito).
+Pelo menos 1 ADR deve referenciar explicitamente arquivos, módulos ou padrões do código existente.
+O conjunto de ADRs deve cobrir, no mínimo, 5 das 6 decisões principais discutidas na reunião:
+
+- Padrão Outbox no mysql
+- Política de Retry com backoff e DLQ
+- Autenticação HMAC-SHA256 com secret por endpoint
+- Garantia at-least-once com X-Event-ID
+- Worker em processo separado em polling
+- Reuso dos padrões existentes do projeto
+
+Decisões técnicas secundárias (como formato de payload, timeouts, headers, entre outras descrita em DECISION_DRAFT.md item "7. Detalhes técnicos secundários") podem virar ADRs adicionais.
+
+Contexto, Decisão, Alternativas e Consequências devem citar a origem no formato [hh:mm] Nome.
+- Use o DECISIONS_DRAFT.md como ponto de partida, mas a fonte da verdade é a TRANSCRICAO.md.
+- Pode citar falas que não estejam no rascunho, desde que confira o trecho na TRANSCRICAO.md.
+- Nunca substitua uma fala por cálculo, resumo ou interpretação sua. Se não houver fala que sustente uma afirmação, não faça a afirmação.
+
+Use o arquivo docs/drafts/CODE_DRAFT.md para entender os padrões de código. 
+
+- Decisões relacionadas devem ser agrupadas no mesmo ADR. Decisões menores podem ficar fora dos ADRs (vão para o FDD).
+- Só cite caminhos de código que estejam listados em docs/drafts/CODE_DRAFT.md.
+- Status de todos os ADRs: Aceito. Deciders: participantes da reunião. Data: não invente; use "reunião técnica (quinta-feira)", como na transcrição.
+- Escreva em português. Não crie nem altere nenhum arquivo fora de docs/adrs/.
+
+O formato de saída é o formato MADR, com as seções já citadas. Template de exemplo de saída em: https://github.com/adr/madr/blob/develop/template/adr-template.md
+
+Sempre que for citar um código, tenha certeza que o código existe, não invente caminho. O caminho deve ser confirmado e não inferido, verifique duas vezes antes de seguir.
+
+As alternativas consideradas (pelo menos 1 alternativa real discutida ou plausível), não deve ser inventada, dê preferência a alternativas reais do rascunho, e que qualquer alternativa não discutida na reunião seja marcada como tal.
+
+Antes de escrever qualquer ADR, me traga uma lista (títulos e IDs de origem) dos ADRs que serão escritos.
+
+
+
+

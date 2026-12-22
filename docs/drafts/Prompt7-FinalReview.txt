@@ -1,0 +1,46 @@
+Faça uma revisão final do pacote de documentação deste repositório contra o checklist do enunciado. NÃO corrija nada: apenas verifique e gere um relatório.
+
+Para cada item, responda OK ou FALHA, com a evidência (seção, contagem ou caminho). Use script sempre que houver contagem ou verificação de existência.
+
+PRD (docs/PRD.md)
+- Contém as seções: Resumo e contexto, Problema e motivação, Público-alvo e cenários, Objetivos e métricas, Escopo (incluso e fora de escopo), Requisitos funcionais, Requisitos não funcionais, Decisões e trade-offs, Dependências, Riscos e mitigação, Critérios de aceitação, Estratégia de testes e validação
+- ≥ 8 requisitos funcionais da reunião
+- ≥ 1 objetivo com métrica e meta quantitativa
+- "Fora de escopo" com ≥ 2 itens descartados ou adiados na reunião
+- ≥ 2 riscos com probabilidade, impacto e mitigação
+
+RFC (docs/RFC.md)
+- Seções: Metadados (autor, status, data, revisores), TL;DR, Contexto e problema, Proposta técnica, Alternativas consideradas, Questões em aberto, Impacto e riscos, Decisões relacionadas
+- ≥ 2 alternativas descartadas, cada uma com trade-off
+- ≥ 2 questões em aberto ou adiadas
+- ≥ 2 links para ADRs, e todos os links apontam para arquivos que existem
+
+FDD (docs/FDD.md)
+- Seções: Contexto e motivação técnica, Objetivos técnicos, Escopo e exclusões, Fluxos (outbox, worker, retry, DLQ), Contratos públicos, Matriz de erros, Resiliência, Observabilidade, Dependências e compatibilidade, Critérios de aceite técnicos, Riscos e mitigação, Integração com o sistema existente
+- ≥ 4 endpoints com exemplo de request E response e status codes (liste quais)
+- Matriz de erros com códigos WEBHOOK_*
+- Integração com ≥ 4 caminhos reais
+- Observabilidade cita métricas, logs e tracing
+
+ADRs (docs/adrs/)
+- Entre 5 e 8 arquivos no formato ADR-NNN-titulo-em-kebab-case.md (liste qualquer outro arquivo presente na pasta)
+- Cada ADR tem Status, Contexto, Decisão, Alternativas Consideradas e Consequências
+- O conjunto cobre ≥ 5 das 6 decisões principais: outbox no MySQL; retry com backoff e DLQ; HMAC-SHA256 com secret por endpoint; at-least-once com X-Event-Id; worker separado em polling; reuso dos padrões existentes
+- ≥ 1 ADR referencia arquivos ou classes do código
+
+Tracker (docs/TRACKER.md)
+- Tabela com as colunas ID | Documento | Tipo | Conteúdo (resumo) | Fonte | Localização
+- ≥ 70% das linhas com Fonte = TRANSCRICAO e Localização no formato [hh:mm] Nome
+- ≥ 5 linhas com Fonte = CODIGO e caminho real
+
+README.md
+- Seções: Sobre o desafio, Ferramentas de IA utilizadas, Workflow adotado, Prompts customizados, Iterações e ajustes, Como navegar a entrega
+- ≥ 1 ferramenta de IA, ≥ 2 prompts em blocos de código, ≥ 2 iterações concretas
+
+Consistência geral
+- Todo caminho de arquivo de código citado em qualquer documento (docs/**/*.md e README.md) existe no repositório. Liste os que não existem e diga se estão marcados como "proposto/novo".
+- Toda citação [hh:mm] Nome em docs/PRD.md, docs/RFC.md, docs/FDD.md e docs/adrs/ existe na TRANSCRICAO.md (horário e falante). Liste as que não baterem.
+- Nenhum item descartado na reunião aparece como requisito ou decisão aprovada.
+- git: confirme que nada em src/, prisma/, tests/ nem nos arquivos de configuração foi alterado em relação ao repositório original (git diff contra o primeiro commit ou contra upstream) e que TRANSCRICAO.md não foi alterado.
+
+No final, mostre um resumo: total de OK, total de FALHA e a lista de falhas, da mais grave para a menos grave.

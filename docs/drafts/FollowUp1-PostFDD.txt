@@ -1,0 +1,1 @@
+No docs/adrs/ADR-008-autorizacao-endpoints-e-customer-id.md, remova a afirmação de que "a escolha fica para o FDD". Registre apenas que a reunião não escolheu entre body e path ([09:32] Larissa). Depois, no docs/FDD.md, atualize a DIV-06 e a PEND-01 para não citarem mais essa frase do ADR. Não altere mais nada.
